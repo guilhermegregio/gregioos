@@ -32,9 +32,11 @@ in {
     EDITOR = "nvim";
     VISUAL = "nvim";
     GIT_EDITOR = "nvim";
-    # Playwright
-    PLAYWRIGHT_BROWSERS_PATH =
-      "/nix/store/vq93n2wh2s3jb8x7wn29gvd1k0nd1l71-playwright-browsers";
+    # Playwright. O caminho sai do próprio Nix, nunca de uma string fixa do store:
+    # string não é referência, então o GC apagava o diretório e o Playwright parava
+    # de achar o Chromium. Com a interpolação, o navegador vira dependência e
+    # sobrevive ao GC.
+    PLAYWRIGHT_BROWSERS_PATH = "${pkgs.playwright-driver.browsers}";
     PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
     # PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
     # Puppeteer

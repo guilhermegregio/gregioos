@@ -99,6 +99,10 @@ in {
     # auto-patchelf
     # playwright-driver
     # playwright-driver.browsers
+    # MCP do Playwright do próprio nixpkgs: usa o mesmo driver e a mesma revisão de
+    # Chromium do PLAYWRIGHT_BROWSERS_PATH (system.nix). O `npx @playwright/mcp@latest`
+    # pedia um Chromium mais novo que o do nixpkgs e não abria o navegador.
+    playwright-mcp
 
     brave
     chromium
