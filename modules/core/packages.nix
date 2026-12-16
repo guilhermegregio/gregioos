@@ -39,6 +39,7 @@ in {
 
   environment.systemPackages = with pkgs; [
     httpie-desktop # no macOS vem do cask (modules/darwin/homebrew.nix)
+    insomnia # no macOS vem do cask (modules/darwin/homebrew.nix)
     wget
     eza
     yazi
