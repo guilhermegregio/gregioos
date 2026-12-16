@@ -23,6 +23,7 @@
       # código
       "zed"
       "dbeaver-community"
+      "httpie-desktop"
 
       # browsers
       "arc"
