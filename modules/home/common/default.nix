@@ -1,5 +1,6 @@
 { ... }: {
   imports = [
+    ./atac.nix
     ./btop.nix
     ./direnv.nix
     ./fastfetch.nix
