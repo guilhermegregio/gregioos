@@ -38,6 +38,7 @@
     cliphist # histórico da área de transferência (Super+V)
     grim
     slurp
+    wayfreeze # congela a tela para capturar menus
     brightnessctl
     playerctl
     polkit_gnome
