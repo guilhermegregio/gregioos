@@ -35,9 +35,6 @@ in {
     extraGroups = [
       "networkmanager"
       "wheel"
-      "libvirtd"
-      "scanner"
-      "lp"
       "docker"
     ];
     shell = pkgs.zsh;

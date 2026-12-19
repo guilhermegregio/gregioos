@@ -1,6 +1,5 @@
 { ... }: {
   imports = [
-    ./atac.nix
     ./btop.nix
     ./direnv.nix
     ./fastfetch.nix
@@ -10,7 +9,6 @@
     ./git.nix
     ./starship.nix
     ./nixpkgs.nix
-    ./slumber.nix
     ./sops.nix
     # Terminals
     ./ghostty.nix

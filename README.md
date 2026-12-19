@@ -82,7 +82,7 @@ Tudo abaixo vem de `modules/home/common` e é idêntico em Linux e macOS.
 - **Teclado** `us` variante `intl` com CapsLock como AltGr (`lv3:caps_switch`)
 - zed, OBS Studio com plugins
 - zen-browser, brave, chromium, obsidian, VS Code
-- docker e libvirtd; drivers NVIDIA em `modules/drivers`
+- docker; drivers NVIDIA em `modules/drivers`
 
 ### Só no macOS
 
