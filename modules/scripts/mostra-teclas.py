@@ -72,15 +72,21 @@ class App(Gtk.Application):
         os.set_blocking(self.proc.stdout.fileno(), False)
         self.resto = b""
         GLib.io_add_watch(self.proc.stdout.fileno(), GLib.PRIORITY_DEFAULT, GLib.IO_IN | GLib.IO_HUP, self.chegou)
-        self.mostra("Arraste para posicionar", dica=True, ms=4000)
+        self.repouso()
 
-    def mostra(self, texto, dica=False, ms=SOME_EM_MS):
-        self.rotulo.set_css_classes(["dica"] if dica else [])
+    def repouso(self):
+        """Sem tecla apertada: cápsula discreta, para dar onde agarrar."""
+        self.rotulo.set_css_classes(["dica"])
+        self.rotulo.set_text("\uf11c  arraste")
+        self.rotulo.set_opacity(0.75)
+
+    def mostra(self, texto):
+        self.rotulo.set_css_classes([])
         self.rotulo.set_text(texto)
         self.rotulo.set_opacity(1)
         if self.timer:
             GLib.source_remove(self.timer)
-        self.timer = GLib.timeout_add(ms, self.some)
+        self.timer = GLib.timeout_add(SOME_EM_MS, self.some)
 
     def marca(self):
         """Arquivo que a barra lê para saber se o quadrinho está oculto."""
@@ -92,13 +98,19 @@ class App(Gtk.Application):
     def alterna(self):
         self.oculto = not self.oculto
         self.marca()
+        if self.timer:
+            GLib.source_remove(self.timer)
+            self.timer = 0
         if self.oculto:
             self.rotulo.set_opacity(0)
+        else:
+            self.repouso()
         return True
 
     def some(self):
         self.timer = 0
-        self.rotulo.set_opacity(0)
+        if not self.oculto:
+            self.repouso()
         return False
 
     def chegou(self, fd, _cond):
