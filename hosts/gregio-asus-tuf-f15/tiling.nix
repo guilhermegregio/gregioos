@@ -36,6 +36,7 @@
     fuzzel
     mako
     libnotify
+    bluetui # parear aparelhos Bluetooth (menu da barra)
     cliphist # histórico da área de transferência (Super+V)
     grim
     slurp
