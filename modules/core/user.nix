@@ -11,7 +11,8 @@ in {
   imports = [inputs.home-manager.nixosModules.home-manager];
   home-manager = {
     useUserPackages = true;
-    # useGlobalPkgs = true;
+    # Reusa o nixpkgs do sistema em vez de avaliar um segundo.
+    useGlobalPkgs = true;
     backupFileExtension = "backup";
     extraSpecialArgs = {
       inherit inputs username host profile;
