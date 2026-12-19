@@ -51,7 +51,8 @@
     slurp
     wl-screenrec # grava a tela pela GPU (Super+Shift+5)
     xdg-user-dirs
-    showmethekey
+    showmethekey # leitor usado pelo mostra-teclas; traz a ação do polkit
+    (import ../../modules/scripts/mostra-teclas.nix { inherit pkgs; })
     wayfreeze # congela a tela para capturar menus
     brightnessctl
     playerctl
