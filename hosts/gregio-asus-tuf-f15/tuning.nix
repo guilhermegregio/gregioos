@@ -18,13 +18,17 @@
   boot.loader.systemd-boot.configurationLimit = 8;
   systemd.services.NetworkManager-wait-online.enable = false;
 
-  boot.tmp.cleanOnBoot = true;
+  # Limpeza diária em segundo plano, com 3 dias em vez dos 10 padrão. Não usar
+  # `cleanOnBoot`: com o /tmp cheio, a remoção segurou o boot por 53 s.
+  systemd.tmpfiles.rules = [ "q /tmp 1777 root root 3d" ];
   services.journald.settings.Journal.SystemMaxUse = "500M";
 
   # Perfil `performance` na tomada, `balanced` na bateria, e carga até 80%.
   systemd.services.asus-energia = {
     description = "Perfil de energia e limite de carga do ASUS";
-    wantedBy = [ "multi-user.target" ];
+    # graphical, não multi-user: o power-profiles-daemon sobe depois do
+    # multi-user.target e a dependência viraria um ciclo.
+    wantedBy = [ "graphical.target" ];
     wants = [ "power-profiles-daemon.service" ];
     after = [ "power-profiles-daemon.service" ];
     path = [ pkgs.power-profiles-daemon ];
