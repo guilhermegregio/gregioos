@@ -1,9 +1,10 @@
-# Hyprland e niri lado a lado, em teste. O GNOME continua sendo a sessão padrão.
+# Hyprland e niri lado a lado, em teste. O Hyprland abre no login automático;
+# GNOME e niri ficam na tela de login.
 # As configs moram no dotfiles (hypr, niri, waybar, fuzzel, mako), via stow.
 # No fim do teste um dos dois blocos sai (plano asus-hyprland, T06).
 { pkgs, ... }: {
   # Explícito porque o módulo do niri se elege padrão quando ninguém define.
-  services.displayManager.defaultSession = "gnome";
+  services.displayManager.defaultSession = "hyprland-uwsm";
 
   # --- Hyprland
   programs.hyprland = {
