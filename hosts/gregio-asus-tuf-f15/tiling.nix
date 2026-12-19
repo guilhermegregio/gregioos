@@ -24,9 +24,14 @@
     SUBSYSTEM=="drm", KERNEL=="renderD*", KERNELS=="0000:00:02.0", SYMLINK+="dri/intel-render"
   '';
 
-  # Mostra as teclas na tela (Super+P). Precisa ler /dev/input, daí o módulo,
-  # que cria o wrapper setuid.
-  programs.wshowkeys.enable = true;
+  # Mostra atalhos na tela (Super+P). O pacote traz uma regra que deixa qualquer
+  # programa do grupo wheel ler o teclado inteiro sem senha; esta vem antes e
+  # exige a senha, guardada por alguns minutos.
+  security.polkit.extraConfig = ''
+    polkit.addRule(function (action) {
+      if (action.id === "one.alynx.showmethekey.cli") return polkit.Result.AUTH_ADMIN_KEEP;
+    });
+  '';
 
   # `programs.hyprlock` ligaria o hypridle junto; aqui não há bloqueio por
   # inatividade, só ao suspender (swayidle, iniciado pela sessão).
@@ -46,6 +51,7 @@
     slurp
     wl-screenrec # grava a tela pela GPU (Super+Shift+5)
     xdg-user-dirs
+    showmethekey
     wayfreeze # congela a tela para capturar menus
     brightnessctl
     playerctl
