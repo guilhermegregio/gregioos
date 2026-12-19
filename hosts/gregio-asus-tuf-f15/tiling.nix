@@ -24,15 +24,9 @@
     SUBSYSTEM=="drm", KERNEL=="renderD*", KERNELS=="0000:00:02.0", SYMLINK+="dri/intel-render"
   '';
 
-  # Mostra atalhos na tela (Super+P). O pacote traz uma regra que deixa qualquer
-  # programa do grupo wheel ler o teclado inteiro sem senha; esta vem antes e
-  # exige a senha, guardada por alguns minutos.
-  security.polkit.extraConfig = ''
-    polkit.addRule(function (action) {
-      if (action.id === "one.alynx.showmethekey.cli") return polkit.Result.AUTH_ADMIN_KEEP;
-    });
-  '';
-
+  # Super+P: a regra de polkit do showmethekey deixa o grupo wheel ler o teclado
+  # sem senha. Vale para qualquer programa do usuário, não só o mostra-teclas:
+  # decisão consciente, com um aviso na barra sempre que o leitor está ligado.
   # `programs.hyprlock` ligaria o hypridle junto; aqui não há bloqueio por
   # inatividade, só ao suspender (swayidle, iniciado pela sessão).
   security.pam.services.hyprlock = { };

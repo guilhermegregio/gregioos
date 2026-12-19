@@ -4,6 +4,137 @@
   "graph": {},
   "nodes": [
     {
+      "label": "mostra-teclas.py",
+      "file_type": "code",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "modules_scripts_mostra_teclas",
+      "community": 2,
+      "community_name": "mostra-teclas.py",
+      "norm_label": "mostra-teclas.py"
+    },
+    {
+      "label": "nome()",
+      "file_type": "code",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L44",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "modules_scripts_mostra_teclas_nome",
+      "community": 2,
+      "community_name": "mostra-teclas.py",
+      "norm_label": "nome()"
+    },
+    {
+      "label": "App",
+      "file_type": "code",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L49",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "id": "modules_scripts_mostra_teclas_app",
+      "community": 1,
+      "community_name": "App",
+      "norm_label": "app"
+    },
+    {
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L50",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "modules_scripts_mostra_teclas_app_init",
+      "community": 1,
+      "community_name": "App",
+      "norm_label": ".__init__()"
+    },
+    {
+      "label": ".do_activate()",
+      "file_type": "code",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L54",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "modules_scripts_mostra_teclas_app_do_activate",
+      "community": 1,
+      "community_name": "App",
+      "norm_label": ".do_activate()"
+    },
+    {
+      "label": ".mostra()",
+      "file_type": "code",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L71",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "modules_scripts_mostra_teclas_app_mostra",
+      "community": 1,
+      "community_name": "App",
+      "norm_label": ".mostra()"
+    },
+    {
+      "label": ".some()",
+      "file_type": "code",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L79",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "modules_scripts_mostra_teclas_app_some",
+      "community": 1,
+      "community_name": "App",
+      "norm_label": ".some()"
+    },
+    {
+      "label": ".chegou()",
+      "file_type": "code",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L84",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "modules_scripts_mostra_teclas_app_chegou",
+      "community": 1,
+      "community_name": "App",
+      "norm_label": ".chegou()"
+    },
+    {
+      "label": ".evento()",
+      "file_type": "code",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L100",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "modules_scripts_mostra_teclas_app_evento",
+      "community": 1,
+      "community_name": "App",
+      "norm_label": ".evento()"
+    },
+    {
+      "label": ".fechar()",
+      "file_type": "code",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L113",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "modules_scripts_mostra_teclas_app_fechar",
+      "community": 1,
+      "community_name": "App",
+      "norm_label": ".fechar()"
+    },
+    {
+      "label": "Quadrinho que mostra a \u00faltima tecla ou atalho apertado, um de cada vez. S\u00f3\u2026",
+      "file_type": "rationale",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "modules_scripts_mostra_teclas_rationale_1",
+      "community": 2,
+      "community_name": "mostra-teclas.py",
+      "norm_label": "quadrinho que mostra a ultima tecla ou atalho apertado, um de cada vez. so..."
+    },
+    {
       "label": "hm-snapshot.sh",
       "file_type": "code",
       "source_file": "dev/hm-snapshot.sh",
@@ -13,10 +144,10 @@
         "kind": "file"
       },
       "_origin": "ast",
-      "id": "dev_hm_snapshot",
       "community": 11,
       "community_name": "hm-snapshot.sh",
-      "norm_label": "hm-snapshot.sh"
+      "norm_label": "hm-snapshot.sh",
+      "id": "dev_hm_snapshot"
     },
     {
       "label": "hm-snapshot.sh script",
@@ -28,10 +159,10 @@
         "kind": "bash_entrypoint"
       },
       "_origin": "ast",
-      "id": "dev_hm_snapshot_sh__entry",
       "community": 11,
       "community_name": "hm-snapshot.sh",
-      "norm_label": "hm-snapshot.sh script"
+      "norm_label": "hm-snapshot.sh script",
+      "id": "dev_hm_snapshot_sh__entry"
     },
     {
       "label": "sops-doctor.sh",
@@ -43,10 +174,10 @@
         "kind": "file"
       },
       "_origin": "ast",
-      "id": "dev_sops_doctor",
       "community": 0,
       "community_name": "sops-doctor.sh",
-      "norm_label": "sops-doctor.sh"
+      "norm_label": "sops-doctor.sh",
+      "id": "dev_sops_doctor"
     },
     {
       "label": "sops-doctor.sh script",
@@ -58,10 +189,10 @@
         "kind": "bash_entrypoint"
       },
       "_origin": "ast",
-      "id": "dev_sops_doctor_sh__entry",
       "community": 0,
       "community_name": "sops-doctor.sh",
-      "norm_label": "sops-doctor.sh script"
+      "norm_label": "sops-doctor.sh script",
+      "id": "dev_sops_doctor_sh__entry"
     },
     {
       "label": "have()",
@@ -73,10 +204,10 @@
         "kind": "bash_function"
       },
       "_origin": "ast",
-      "id": "dev_sops_doctor_have",
-      "community": 1,
-      "community_name": "have",
-      "norm_label": "have()"
+      "community": 0,
+      "community_name": "sops-doctor.sh",
+      "norm_label": "have()",
+      "id": "dev_sops_doctor_have"
     },
     {
       "label": "ssh_to_age()",
@@ -88,10 +219,10 @@
         "kind": "bash_function"
       },
       "_origin": "ast",
-      "id": "dev_sops_doctor_ssh_to_age",
-      "community": 1,
-      "community_name": "have",
-      "norm_label": "ssh_to_age()"
+      "community": 0,
+      "community_name": "sops-doctor.sh",
+      "norm_label": "ssh_to_age()",
+      "id": "dev_sops_doctor_ssh_to_age"
     },
     {
       "label": "say()",
@@ -103,10 +234,10 @@
         "kind": "bash_function"
       },
       "_origin": "ast",
-      "id": "dev_sops_doctor_say",
       "community": 0,
       "community_name": "sops-doctor.sh",
-      "norm_label": "say()"
+      "norm_label": "say()",
+      "id": "dev_sops_doctor_say"
     },
     {
       "label": "ok()",
@@ -118,10 +249,10 @@
         "kind": "bash_function"
       },
       "_origin": "ast",
-      "id": "dev_sops_doctor_ok",
       "community": 0,
       "community_name": "sops-doctor.sh",
-      "norm_label": "ok()"
+      "norm_label": "ok()",
+      "id": "dev_sops_doctor_ok"
     },
     {
       "label": "bad()",
@@ -133,10 +264,10 @@
         "kind": "bash_function"
       },
       "_origin": "ast",
-      "id": "dev_sops_doctor_bad",
       "community": 0,
       "community_name": "sops-doctor.sh",
-      "norm_label": "bad()"
+      "norm_label": "bad()",
+      "id": "dev_sops_doctor_bad"
     },
     {
       "label": "inf()",
@@ -148,13 +279,183 @@
         "kind": "bash_function"
       },
       "_origin": "ast",
-      "id": "dev_sops_doctor_inf",
       "community": 0,
       "community_name": "sops-doctor.sh",
-      "norm_label": "inf()"
+      "norm_label": "inf()",
+      "id": "dev_sops_doctor_inf"
     }
   ],
   "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas",
+      "target": "modules_scripts_mostra_teclas_app",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas",
+      "target": "modules_scripts_mostra_teclas_nome",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_rationale_1",
+      "target": "modules_scripts_mostra_teclas",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_app_evento",
+      "target": "modules_scripts_mostra_teclas_nome",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_app",
+      "target": "modules_scripts_mostra_teclas_app_chegou",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_app",
+      "target": "modules_scripts_mostra_teclas_app_do_activate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_app",
+      "target": "modules_scripts_mostra_teclas_app_evento",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L113",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_app",
+      "target": "modules_scripts_mostra_teclas_app_fechar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_app",
+      "target": "modules_scripts_mostra_teclas_app_init",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_app",
+      "target": "modules_scripts_mostra_teclas_app_mostra",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_app",
+      "target": "modules_scripts_mostra_teclas_app_some",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_app_do_activate",
+      "target": "modules_scripts_mostra_teclas_app_mostra",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_app_evento",
+      "target": "modules_scripts_mostra_teclas_app_mostra",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L95",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_app_chegou",
+      "target": "modules_scripts_mostra_teclas_app_evento",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L90",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_app_chegou",
+      "target": "modules_scripts_mostra_teclas_app_fechar",
+      "confidence_score": 1.0
+    },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -162,9 +463,9 @@
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "dev_hm_snapshot",
-      "target": "dev_hm_snapshot_sh__entry",
-      "confidence_score": 1.0
+      "target": "dev_hm_snapshot_sh__entry"
     },
     {
       "relation": "defines",
@@ -173,9 +474,9 @@
       "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "dev_sops_doctor",
-      "target": "dev_sops_doctor_bad",
-      "confidence_score": 1.0
+      "target": "dev_sops_doctor_bad"
     },
     {
       "relation": "defines",
@@ -184,9 +485,9 @@
       "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "dev_sops_doctor",
-      "target": "dev_sops_doctor_have",
-      "confidence_score": 1.0
+      "target": "dev_sops_doctor_have"
     },
     {
       "relation": "defines",
@@ -195,9 +496,9 @@
       "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "dev_sops_doctor",
-      "target": "dev_sops_doctor_inf",
-      "confidence_score": 1.0
+      "target": "dev_sops_doctor_inf"
     },
     {
       "relation": "defines",
@@ -206,9 +507,9 @@
       "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "dev_sops_doctor",
-      "target": "dev_sops_doctor_ok",
-      "confidence_score": 1.0
+      "target": "dev_sops_doctor_ok"
     },
     {
       "relation": "defines",
@@ -217,9 +518,9 @@
       "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "dev_sops_doctor",
-      "target": "dev_sops_doctor_say",
-      "confidence_score": 1.0
+      "target": "dev_sops_doctor_say"
     },
     {
       "relation": "contains",
@@ -228,9 +529,9 @@
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "dev_sops_doctor",
-      "target": "dev_sops_doctor_sh__entry",
-      "confidence_score": 1.0
+      "target": "dev_sops_doctor_sh__entry"
     },
     {
       "relation": "defines",
@@ -239,9 +540,9 @@
       "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "dev_sops_doctor",
-      "target": "dev_sops_doctor_ssh_to_age",
-      "confidence_score": 1.0
+      "target": "dev_sops_doctor_ssh_to_age"
     },
     {
       "relation": "calls",
@@ -251,9 +552,9 @@
       "weight": 1.0,
       "context": "call",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "dev_sops_doctor_sh__entry",
-      "target": "dev_sops_doctor_bad",
-      "confidence_score": 1.0
+      "target": "dev_sops_doctor_bad"
     },
     {
       "relation": "calls",
@@ -263,9 +564,9 @@
       "weight": 1.0,
       "context": "call",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "dev_sops_doctor_sh__entry",
-      "target": "dev_sops_doctor_inf",
-      "confidence_score": 1.0
+      "target": "dev_sops_doctor_inf"
     },
     {
       "relation": "calls",
@@ -275,9 +576,9 @@
       "weight": 1.0,
       "context": "call",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "dev_sops_doctor_sh__entry",
-      "target": "dev_sops_doctor_ok",
-      "confidence_score": 1.0
+      "target": "dev_sops_doctor_ok"
     },
     {
       "relation": "calls",
@@ -287,9 +588,9 @@
       "weight": 1.0,
       "context": "call",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "dev_sops_doctor_sh__entry",
-      "target": "dev_sops_doctor_say",
-      "confidence_score": 1.0
+      "target": "dev_sops_doctor_say"
     },
     {
       "relation": "calls",
@@ -299,11 +600,11 @@
       "weight": 1.0,
       "context": "call",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "dev_sops_doctor_ssh_to_age",
-      "target": "dev_sops_doctor_have",
-      "confidence_score": 1.0
+      "target": "dev_sops_doctor_have"
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "a2e3f6db929c48225965a6f97636c958fce4c867"
+  "built_at_commit": "b93fe0e6958d31dfc6daf45c4abb30e8594e355b"
 }
