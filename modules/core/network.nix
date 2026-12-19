@@ -4,6 +4,7 @@
     hostName = host;
     nameservers = [ "1.1.1.1" "8.8.8.8" ];
     networkmanager.enable = true;
+    modemmanager.enable = false; # sem modem celular
     # timeServers = options.networking.timeServers.default ++ [ "pool.ntp.org" ];
     # firewall = {
       # enable = true;

@@ -38,7 +38,6 @@ in {
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
-    httpie-desktop # no macOS vem do cask (modules/darwin/homebrew.nix)
     insomnia # no macOS vem do cask (modules/darwin/homebrew.nix)
     wget
     eza
@@ -48,18 +47,16 @@ in {
     lazygit
     gh-dash
     bat
-    nh
     cloudflared
     infisical
     ripgrep
     ffmpeg
     glow
-    xclip
+    wl-clipboard
     fd
     lsof
     imagemagick
     pdftk
-    gnumake42
     jq
     yq
     httpie
@@ -80,7 +77,7 @@ in {
     fd-videos
     steam-run
 
-    postgresql_15
+    postgresql_17 # só pelo psql
 
     uv
 
@@ -89,11 +86,6 @@ in {
     biome
     flyctl
     supabase-cli
-
-    ghostty
-
-    zed-editor
-    vscode
 
     # Playwright com browsers inclusos
     # auto-patchelf
@@ -112,19 +104,14 @@ in {
     kbPkg
     obsidian
 
-    linuxPackages.v4l2loopback
     usbutils
     pciutils
-    ddcutil
-
-    obs-studio
 
     # Fontes essenciais para renderização
     fontconfig
     dejavu_fonts
     freefont_ttf
     noto-fonts
-    noto-fonts-color-emoji
   ];
 
   # environment.systemPackages = with pkgs; [

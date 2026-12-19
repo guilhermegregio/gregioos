@@ -41,12 +41,8 @@ in {
     #   autodetect = true;
     # };
 
-    printing = {
-      enable = true;
-      drivers = [
-        # pkgs.hplipWithPlugin
-      ];
-    };
+    # Sem impressora. Desligado explicitamente: o GNOME liga por padrão.
+    printing.enable = false;
 
     gnome.gnome-keyring.enable = true;
 
@@ -81,6 +77,16 @@ in {
 
     tailscale.enable = true;
   };
+
+  environment.gnome.excludePackages = with pkgs; [
+    epiphany
+    gnome-connections
+    gnome-contacts
+    gnome-maps
+    gnome-music
+    gnome-tour
+    gnome-weather
+  ];
 
   # Workaround for GNOME autologin: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-945091229
   systemd.services."getty@tty1".enable = false;

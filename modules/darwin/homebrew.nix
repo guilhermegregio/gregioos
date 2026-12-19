@@ -23,7 +23,6 @@
       # código
       "zed"
       "dbeaver-community"
-      "httpie-desktop"
       "insomnia"
 
       # browsers
