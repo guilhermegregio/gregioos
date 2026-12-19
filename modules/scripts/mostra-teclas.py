@@ -1,6 +1,7 @@
 """Quadrinho que mostra a última tecla ou atalho apertado, um de cada vez.
 
-Só desenha: quem lê o teclado é o showmethekey-cli, via pkexec.
+Só desenha: quem lê o teclado é o showmethekey-cli, via pkexec. SIGUSR1 esconde
+e mostra o quadrinho sem desligar o leitor, para não pedir a senha de novo.
 """
 import json
 import os
@@ -16,6 +17,7 @@ from gi.repository import Gdk, Gio, GLib, Gtk  # noqa: E402
 
 CLI = os.environ["TECLAS_CLI"]
 SOME_EM_MS = 1200
+MARCA = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "mostra-teclas.oculto")
 MODS = {
     "KEY_LEFTMETA": "Super", "KEY_RIGHTMETA": "Super",
     "KEY_LEFTCTRL": "Ctrl", "KEY_RIGHTCTRL": "Ctrl",
@@ -49,7 +51,7 @@ def nome(tecla):
 class App(Gtk.Application):
     def __init__(self):
         super().__init__(application_id="com.gregio.teclas", flags=Gio.ApplicationFlags.NON_UNIQUE)
-        self.presos, self.timer, self.proc = {}, 0, None
+        self.presos, self.timer, self.proc, self.oculto = {}, 0, None, False
 
     def do_activate(self):
         css = Gtk.CssProvider()
@@ -62,6 +64,8 @@ class App(Gtk.Application):
         janela.present()
         for s in (signal.SIGTERM, signal.SIGINT):
             GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, s, self.fechar)
+        GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGUSR1, self.alterna)
+        self.marca()
         self.proc = subprocess.Popen(["pkexec", CLI], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         os.set_blocking(self.proc.stdout.fileno(), False)
         self.resto = b""
@@ -75,6 +79,20 @@ class App(Gtk.Application):
         if self.timer:
             GLib.source_remove(self.timer)
         self.timer = GLib.timeout_add(ms, self.some)
+
+    def marca(self):
+        """Arquivo que a barra lê para saber se o quadrinho está oculto."""
+        if self.oculto:
+            open(MARCA, "w").close()
+        elif os.path.exists(MARCA):
+            os.remove(MARCA)
+
+    def alterna(self):
+        self.oculto = not self.oculto
+        self.marca()
+        if self.oculto:
+            self.rotulo.set_opacity(0)
+        return True
 
     def some(self):
         self.timer = 0
@@ -106,11 +124,13 @@ class App(Gtk.Application):
                 self.presos[tecla] = MODS[tecla]
             else:
                 self.presos.pop(tecla, None)
-        elif apertou:
+        elif apertou and not self.oculto:
             mods = [m for m in ORDEM if m in self.presos.values()]
             self.mostra(" + ".join([*mods, nome(tecla)]))
 
     def fechar(self):
+        self.oculto = False
+        self.marca()
         if self.proc and self.proc.poll() is None:
             try:
                 self.proc.stdin.write(b"stop\n")  # o leitor roda como root: não dá para matá-lo
