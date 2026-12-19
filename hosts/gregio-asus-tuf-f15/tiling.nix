@@ -35,6 +35,7 @@
     fuzzel
     mako
     libnotify
+    cliphist # histórico da área de transferência (Super+V)
     grim
     slurp
     brightnessctl

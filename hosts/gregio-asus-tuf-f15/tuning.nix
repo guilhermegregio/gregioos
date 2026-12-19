@@ -51,4 +51,8 @@
   services.udev.extraRules = ''
     SUBSYSTEM=="power_supply", KERNEL=="ADP0", ACTION=="change", RUN+="${pkgs.systemd}/bin/systemctl --no-block start asus-energia.service"
   '';
+
+  # Keychron K2: o kernel o trata como teclado Apple genérico e deixa F1-F12 na
+  # frente. Com 1, a fileira de cima volta a ser volume, brilho e mídia.
+  boot.extraModprobeConfig = "options hid_apple fnmode=1";
 }
