@@ -24,6 +24,10 @@
     SUBSYSTEM=="drm", KERNEL=="renderD*", KERNELS=="0000:00:02.0", SYMLINK+="dri/intel-render"
   '';
 
+  # Mostra as teclas na tela (Super+P). Precisa ler /dev/input, daí o módulo,
+  # que cria o wrapper setuid.
+  programs.wshowkeys.enable = true;
+
   # `programs.hyprlock` ligaria o hypridle junto; aqui não há bloqueio por
   # inatividade, só ao suspender (swayidle, iniciado pela sessão).
   security.pam.services.hyprlock = { };
@@ -40,6 +44,8 @@
     cliphist # histórico da área de transferência (Super+V)
     grim
     slurp
+    wl-screenrec # grava a tela pela GPU (Super+Shift+5)
+    xdg-user-dirs
     wayfreeze # congela a tela para capturar menus
     brightnessctl
     playerctl

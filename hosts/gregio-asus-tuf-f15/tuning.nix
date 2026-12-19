@@ -1,5 +1,5 @@
 # Memória, boot e energia do ASUS.
-{ pkgs, ... }: {
+{ lib, pkgs, ... }: {
   # Swap comprimido em RAM. Sem swap nenhum, o kernel já matou processo por
   # falta de memória. swappiness alta é o certo aqui: zram é bem mais rápido
   # que reler página do disco.
@@ -17,6 +17,9 @@
   boot.loader.timeout = 1;
   boot.loader.systemd-boot.configurationLimit = 8;
   systemd.services.NetworkManager-wait-online.enable = false;
+  # Sem a animação: ela e o login automático do Hyprland esperavam um pelo outro
+  # e somavam uns 5 s ao boot.
+  boot.plymouth.enable = lib.mkForce false;
 
   # Limpeza diária em segundo plano, com 3 dias em vez dos 10 padrão. Não usar
   # `cleanOnBoot`: com o /tmp cheio, a remoção segurou o boot por 53 s.
