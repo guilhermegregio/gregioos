@@ -35,7 +35,9 @@ NOMES = {
     "BRIGHTNESSUP": "Brilho +", "BRIGHTNESSDOWN": "Brilho −",
 }
 CSS = """
-window { background: transparent; }
+/* Quase transparente, não vazio: sem conteúdo nenhum o GTK não envia o quadro
+   novo e a última tecla ficaria presa na tela. */
+window { background: rgba(0,0,0,0.01); }
 label { font-family: "JetBrainsMono Nerd Font"; font-size: 30px; font-weight: bold;
   color: #cba6f7; background: rgba(30,30,46,0.94); border: 2px solid #cba6f7;
   border-radius: 14px; padding: 6px 22px; }
