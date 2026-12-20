@@ -5,5 +5,6 @@
     ./gpu.nix
     ./tuning.nix
     ./docker.nix
+    ./tiling.nix
   ];
 }
