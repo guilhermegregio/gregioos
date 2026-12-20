@@ -41,6 +41,8 @@
     hyprlock
     swayidle
     swaybg
+    quickshell # a ilha (dotfiles/ilha); waybar, mako e fuzzel são a reserva
+    adwaita-fonts # fonte da ilha
     waybar
     fuzzel
     mako
