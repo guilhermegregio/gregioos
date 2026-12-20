@@ -1,9 +1,8 @@
 # GregioOS
 
-[![Demonstração do ambiente no NixOS com Hyprland](https://raw.githubusercontent.com/guilhermegregio/dotfiles/main/docs/showcase.webp)](https://github.com/guilhermegregio/dotfiles/blob/main/docs/showcase.mp4)
+![Demonstração do ambiente no NixOS com Hyprland](https://raw.githubusercontent.com/guilhermegregio/dotfiles/main/docs/showcase.webp)
 
-▶ [Ver o vídeo completo (3 min)](https://github.com/guilhermegregio/dotfiles/blob/main/docs/showcase.mp4) — o ASUS TUF F15 com
-NixOS e Hyprland. A barra e as configs moram no
+O ASUS TUF F15 com NixOS e Hyprland. A barra e as configs moram no
 [dotfiles](https://github.com/guilhermegregio/dotfiles).
 
 Configuração de três máquinas num flake só: dois MacBooks e um notebook Linux.
