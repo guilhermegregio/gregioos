@@ -4,14 +4,164 @@
   "graph": {},
   "nodes": [
     {
+      "label": "hm-snapshot.sh",
+      "file_type": "code",
+      "source_file": "dev/hm-snapshot.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "dev_hm_snapshot",
+      "community": 11,
+      "community_name": "hm-snapshot.sh",
+      "norm_label": "hm-snapshot.sh"
+    },
+    {
+      "label": "hm-snapshot.sh script",
+      "file_type": "code",
+      "source_file": "dev/hm-snapshot.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "dev_hm_snapshot_sh__entry",
+      "community": 11,
+      "community_name": "hm-snapshot.sh",
+      "norm_label": "hm-snapshot.sh script"
+    },
+    {
+      "label": "sops-doctor.sh",
+      "file_type": "code",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "dev_sops_doctor",
+      "community": 0,
+      "community_name": "sops-doctor.sh",
+      "norm_label": "sops-doctor.sh"
+    },
+    {
+      "label": "sops-doctor.sh script",
+      "file_type": "code",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "dev_sops_doctor_sh__entry",
+      "community": 0,
+      "community_name": "sops-doctor.sh",
+      "norm_label": "sops-doctor.sh script"
+    },
+    {
+      "label": "have()",
+      "file_type": "code",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L11",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "dev_sops_doctor_have",
+      "community": 0,
+      "community_name": "sops-doctor.sh",
+      "norm_label": "have()"
+    },
+    {
+      "label": "ssh_to_age()",
+      "file_type": "code",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L12",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "dev_sops_doctor_ssh_to_age",
+      "community": 0,
+      "community_name": "sops-doctor.sh",
+      "norm_label": "ssh_to_age()"
+    },
+    {
+      "label": "say()",
+      "file_type": "code",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L17",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "dev_sops_doctor_say",
+      "community": 0,
+      "community_name": "sops-doctor.sh",
+      "norm_label": "say()"
+    },
+    {
+      "label": "ok()",
+      "file_type": "code",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L18",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "dev_sops_doctor_ok",
+      "community": 0,
+      "community_name": "sops-doctor.sh",
+      "norm_label": "ok()"
+    },
+    {
+      "label": "bad()",
+      "file_type": "code",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L19",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "dev_sops_doctor_bad",
+      "community": 0,
+      "community_name": "sops-doctor.sh",
+      "norm_label": "bad()"
+    },
+    {
+      "label": "inf()",
+      "file_type": "code",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L20",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "dev_sops_doctor_inf",
+      "community": 0,
+      "community_name": "sops-doctor.sh",
+      "norm_label": "inf()"
+    },
+    {
       "label": "mostra-teclas.py",
       "file_type": "code",
       "source_file": "modules/scripts/mostra-teclas.py",
       "source_location": "L1",
       "_origin": "ast",
       "id": "modules_scripts_mostra_teclas",
-      "community": 2,
-      "community_name": "mostra-teclas.py",
+      "community": 1,
+      "community_name": "App",
       "norm_label": "mostra-teclas.py"
     },
     {
@@ -22,8 +172,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "modules_scripts_mostra_teclas_nome",
-      "community": 2,
-      "community_name": "mostra-teclas.py",
+      "community": 1,
+      "community_name": "App",
       "norm_label": "nome()"
     },
     {
@@ -59,27 +209,39 @@
       "_callable": true,
       "_origin": "ast",
       "id": "modules_scripts_mostra_teclas_app_do_activate",
-      "community": 4,
-      "community_name": ".do_activate",
+      "community": 3,
+      "community_name": ".marca",
       "norm_label": ".do_activate()"
     },
     {
-      "label": ".mostra()",
+      "label": ".repouso()",
       "file_type": "code",
       "source_file": "modules/scripts/mostra-teclas.py",
       "source_location": "L77",
       "_callable": true,
       "_origin": "ast",
+      "id": "modules_scripts_mostra_teclas_app_repouso",
+      "community": 3,
+      "community_name": ".marca",
+      "norm_label": ".repouso()"
+    },
+    {
+      "label": ".mostra()",
+      "file_type": "code",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L83",
+      "_callable": true,
+      "_origin": "ast",
       "id": "modules_scripts_mostra_teclas_app_mostra",
-      "community": 4,
-      "community_name": ".do_activate",
+      "community": 1,
+      "community_name": "App",
       "norm_label": ".mostra()"
     },
     {
       "label": ".marca()",
       "file_type": "code",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L85",
+      "source_location": "L91",
       "_callable": true,
       "_origin": "ast",
       "id": "modules_scripts_mostra_teclas_app_marca",
@@ -91,7 +253,7 @@
       "label": ".alterna()",
       "file_type": "code",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L92",
+      "source_location": "L98",
       "_callable": true,
       "_origin": "ast",
       "id": "modules_scripts_mostra_teclas_app_alterna",
@@ -103,19 +265,19 @@
       "label": ".some()",
       "file_type": "code",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L99",
+      "source_location": "L110",
       "_callable": true,
       "_origin": "ast",
       "id": "modules_scripts_mostra_teclas_app_some",
-      "community": 1,
-      "community_name": "App",
+      "community": 3,
+      "community_name": ".marca",
       "norm_label": ".some()"
     },
     {
       "label": ".chegou()",
       "file_type": "code",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L104",
+      "source_location": "L116",
       "_callable": true,
       "_origin": "ast",
       "id": "modules_scripts_mostra_teclas_app_chegou",
@@ -127,7 +289,7 @@
       "label": ".evento()",
       "file_type": "code",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L120",
+      "source_location": "L132",
       "_callable": true,
       "_origin": "ast",
       "id": "modules_scripts_mostra_teclas_app_evento",
@@ -139,7 +301,7 @@
       "label": ".fechar()",
       "file_type": "code",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L133",
+      "source_location": "L145",
       "_callable": true,
       "_origin": "ast",
       "id": "modules_scripts_mostra_teclas_app_fechar",
@@ -154,173 +316,182 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "modules_scripts_mostra_teclas_rationale_1",
-      "community": 2,
-      "community_name": "mostra-teclas.py",
+      "community": 1,
+      "community_name": "App",
       "norm_label": "quadrinho que mostra a ultima tecla ou atalho apertado, um de cada vez. so..."
+    },
+    {
+      "label": "Sem tecla apertada: c\u00e1psula discreta, para dar onde agarrar.",
+      "file_type": "rationale",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L78",
+      "_origin": "ast",
+      "id": "modules_scripts_mostra_teclas_rationale_78",
+      "community": 3,
+      "community_name": ".marca",
+      "norm_label": "sem tecla apertada: capsula discreta, para dar onde agarrar."
     },
     {
       "label": "Arquivo que a barra l\u00ea para saber se o quadrinho est\u00e1 oculto.",
       "file_type": "rationale",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L86",
+      "source_location": "L92",
       "_origin": "ast",
-      "id": "modules_scripts_mostra_teclas_rationale_86",
+      "id": "modules_scripts_mostra_teclas_rationale_92",
       "community": 3,
       "community_name": ".marca",
       "norm_label": "arquivo que a barra le para saber se o quadrinho esta oculto."
-    },
-    {
-      "label": "hm-snapshot.sh",
-      "file_type": "code",
-      "source_file": "dev/hm-snapshot.sh",
-      "source_location": "L1",
-      "metadata": {
-        "language": "bash",
-        "kind": "file"
-      },
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "hm-snapshot.sh",
-      "norm_label": "hm-snapshot.sh",
-      "id": "dev_hm_snapshot"
-    },
-    {
-      "label": "hm-snapshot.sh script",
-      "file_type": "code",
-      "source_file": "dev/hm-snapshot.sh",
-      "source_location": "L1",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_entrypoint"
-      },
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "hm-snapshot.sh",
-      "norm_label": "hm-snapshot.sh script",
-      "id": "dev_hm_snapshot_sh__entry"
-    },
-    {
-      "label": "sops-doctor.sh",
-      "file_type": "code",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L1",
-      "metadata": {
-        "language": "bash",
-        "kind": "file"
-      },
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "sops-doctor.sh",
-      "norm_label": "sops-doctor.sh",
-      "id": "dev_sops_doctor"
-    },
-    {
-      "label": "sops-doctor.sh script",
-      "file_type": "code",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L1",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_entrypoint"
-      },
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "sops-doctor.sh",
-      "norm_label": "sops-doctor.sh script",
-      "id": "dev_sops_doctor_sh__entry"
-    },
-    {
-      "label": "have()",
-      "file_type": "code",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L11",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "sops-doctor.sh",
-      "norm_label": "have()",
-      "id": "dev_sops_doctor_have"
-    },
-    {
-      "label": "ssh_to_age()",
-      "file_type": "code",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L12",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "sops-doctor.sh",
-      "norm_label": "ssh_to_age()",
-      "id": "dev_sops_doctor_ssh_to_age"
-    },
-    {
-      "label": "say()",
-      "file_type": "code",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L17",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "sops-doctor.sh",
-      "norm_label": "say()",
-      "id": "dev_sops_doctor_say"
-    },
-    {
-      "label": "ok()",
-      "file_type": "code",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L18",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "sops-doctor.sh",
-      "norm_label": "ok()",
-      "id": "dev_sops_doctor_ok"
-    },
-    {
-      "label": "bad()",
-      "file_type": "code",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L19",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "sops-doctor.sh",
-      "norm_label": "bad()",
-      "id": "dev_sops_doctor_bad"
-    },
-    {
-      "label": "inf()",
-      "file_type": "code",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L20",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "sops-doctor.sh",
-      "norm_label": "inf()",
-      "id": "dev_sops_doctor_inf"
     }
   ],
   "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "dev/hm-snapshot.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "dev_hm_snapshot",
+      "target": "dev_hm_snapshot_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "dev_sops_doctor",
+      "target": "dev_sops_doctor_bad",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "dev_sops_doctor",
+      "target": "dev_sops_doctor_have",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "dev_sops_doctor",
+      "target": "dev_sops_doctor_inf",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "dev_sops_doctor",
+      "target": "dev_sops_doctor_ok",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "dev_sops_doctor",
+      "target": "dev_sops_doctor_say",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "dev_sops_doctor",
+      "target": "dev_sops_doctor_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "dev_sops_doctor",
+      "target": "dev_sops_doctor_ssh_to_age",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L26",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast",
+      "source": "dev_sops_doctor_sh__entry",
+      "target": "dev_sops_doctor_bad",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast",
+      "source": "dev_sops_doctor_sh__entry",
+      "target": "dev_sops_doctor_inf",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast",
+      "source": "dev_sops_doctor_sh__entry",
+      "target": "dev_sops_doctor_ok",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast",
+      "source": "dev_sops_doctor_sh__entry",
+      "target": "dev_sops_doctor_say",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "dev/sops-doctor.sh",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast",
+      "source": "dev_sops_doctor_ssh_to_age",
+      "target": "dev_sops_doctor_have",
+      "confidence_score": 1.0
+    },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -359,7 +530,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L131",
+      "source_location": "L143",
       "weight": 1.0,
       "_origin": "ast",
       "source": "modules_scripts_mostra_teclas_app_evento",
@@ -370,7 +541,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L92",
+      "source_location": "L98",
       "weight": 1.0,
       "_origin": "ast",
       "source": "modules_scripts_mostra_teclas_app",
@@ -381,7 +552,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L104",
+      "source_location": "L116",
       "weight": 1.0,
       "_origin": "ast",
       "source": "modules_scripts_mostra_teclas_app",
@@ -403,7 +574,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L120",
+      "source_location": "L132",
       "weight": 1.0,
       "_origin": "ast",
       "source": "modules_scripts_mostra_teclas_app",
@@ -414,7 +585,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L133",
+      "source_location": "L145",
       "weight": 1.0,
       "_origin": "ast",
       "source": "modules_scripts_mostra_teclas_app",
@@ -436,7 +607,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L85",
+      "source_location": "L91",
       "weight": 1.0,
       "_origin": "ast",
       "source": "modules_scripts_mostra_teclas_app",
@@ -447,7 +618,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L77",
+      "source_location": "L83",
       "weight": 1.0,
       "_origin": "ast",
       "source": "modules_scripts_mostra_teclas_app",
@@ -458,7 +629,18 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L99",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_app",
+      "target": "modules_scripts_mostra_teclas_app_repouso",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L110",
       "weight": 1.0,
       "_origin": "ast",
       "source": "modules_scripts_mostra_teclas_app",
@@ -486,7 +668,7 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "modules_scripts_mostra_teclas_app_do_activate",
-      "target": "modules_scripts_mostra_teclas_app_mostra",
+      "target": "modules_scripts_mostra_teclas_app_repouso",
       "confidence_score": 1.0
     },
     {
@@ -494,7 +676,42 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L131",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_app_alterna",
+      "target": "modules_scripts_mostra_teclas_app_repouso",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L113",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_app_some",
+      "target": "modules_scripts_mostra_teclas_app_repouso",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "modules_scripts_mostra_teclas_rationale_78",
+      "target": "modules_scripts_mostra_teclas_app_repouso",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "modules/scripts/mostra-teclas.py",
+      "source_location": "L143",
       "weight": 1.0,
       "_origin": "ast",
       "source": "modules_scripts_mostra_teclas_app_evento",
@@ -506,7 +723,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L94",
+      "source_location": "L100",
       "weight": 1.0,
       "_origin": "ast",
       "source": "modules_scripts_mostra_teclas_app_alterna",
@@ -518,7 +735,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L135",
+      "source_location": "L147",
       "weight": 1.0,
       "_origin": "ast",
       "source": "modules_scripts_mostra_teclas_app_fechar",
@@ -529,10 +746,10 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L86",
+      "source_location": "L92",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "modules_scripts_mostra_teclas_rationale_86",
+      "source": "modules_scripts_mostra_teclas_rationale_92",
       "target": "modules_scripts_mostra_teclas_app_marca",
       "confidence_score": 1.0
     },
@@ -541,7 +758,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L115",
+      "source_location": "L127",
       "weight": 1.0,
       "_origin": "ast",
       "source": "modules_scripts_mostra_teclas_app_chegou",
@@ -553,162 +770,14 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "modules/scripts/mostra-teclas.py",
-      "source_location": "L110",
+      "source_location": "L122",
       "weight": 1.0,
       "_origin": "ast",
       "source": "modules_scripts_mostra_teclas_app_chegou",
       "target": "modules_scripts_mostra_teclas_app_fechar",
       "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "dev/hm-snapshot.sh",
-      "source_location": "L1",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "dev_hm_snapshot",
-      "target": "dev_hm_snapshot_sh__entry"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L19",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "dev_sops_doctor",
-      "target": "dev_sops_doctor_bad"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L11",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "dev_sops_doctor",
-      "target": "dev_sops_doctor_have"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L20",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "dev_sops_doctor",
-      "target": "dev_sops_doctor_inf"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L18",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "dev_sops_doctor",
-      "target": "dev_sops_doctor_ok"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L17",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "dev_sops_doctor",
-      "target": "dev_sops_doctor_say"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L1",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "dev_sops_doctor",
-      "target": "dev_sops_doctor_sh__entry"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L12",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "dev_sops_doctor",
-      "target": "dev_sops_doctor_ssh_to_age"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L26",
-      "weight": 1.0,
-      "context": "call",
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "dev_sops_doctor_sh__entry",
-      "target": "dev_sops_doctor_bad"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L27",
-      "weight": 1.0,
-      "context": "call",
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "dev_sops_doctor_sh__entry",
-      "target": "dev_sops_doctor_inf"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L24",
-      "weight": 1.0,
-      "context": "call",
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "dev_sops_doctor_sh__entry",
-      "target": "dev_sops_doctor_ok"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L22",
-      "weight": 1.0,
-      "context": "call",
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "dev_sops_doctor_sh__entry",
-      "target": "dev_sops_doctor_say"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "dev/sops-doctor.sh",
-      "source_location": "L13",
-      "weight": 1.0,
-      "context": "call",
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "dev_sops_doctor_ssh_to_age",
-      "target": "dev_sops_doctor_have"
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "690731fd87e0e46fa2fcf17a62872953c9a141d4"
+  "built_at_commit": "db040ea6d53014234c21cdeba9cb866bfa67a4ad"
 }
