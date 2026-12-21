@@ -85,7 +85,8 @@ in {
     pnpm
     biome
     flyctl
-    supabase-cli
+    # Fixado na 2.122.1 (última v2), binário oficial — motivo em ./supabase-cli.nix
+    (pkgs.callPackage ./supabase-cli.nix { })
 
     # Playwright com browsers inclusos
     # auto-patchelf
