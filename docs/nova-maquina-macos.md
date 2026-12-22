@@ -203,7 +203,7 @@ aplicado, o workspace e os blocos do CLAUDE.md — cada `✗` vem com o comando 
 correção pronto, já no dialeto da plataforma (`fu` no macOS).
 
 No visual: AeroSpace organizando as janelas, ghostty com JetBrainsMono Nerd
-Font, prompt do starship, e Touch ID funcionando dentro do zellij (`sudo -v`).
+Font, prompt do starship, e Touch ID funcionando dentro do herdr (`sudo -v`).
 
 ---
 
