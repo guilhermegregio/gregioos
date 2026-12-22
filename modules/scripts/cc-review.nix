@@ -84,10 +84,5 @@ EOF
     echo "==> output: $OUTPUT"
 
     claude --print "/review $PR_URL" | tee "$OUTPUT"
-
-    if [ -n "''${CMUX_WORKSPACE_ID:-}" ] && command -v cmux >/dev/null 2>&1; then
-      echo "==> cmux markdown $OUTPUT"
-      cmux markdown "$OUTPUT" || true
-    fi
   '';
 }

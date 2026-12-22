@@ -8,7 +8,6 @@ pkgs.writeShellApplication {
     coreutils
     jq
     fzf
-    tmux
   ] ++ pkgs.lib.optionals (herdr != null) [ herdr ];
 
   text = ''
@@ -21,9 +20,7 @@ pkgs.writeShellApplication {
     fi
 
     notify() {
-      if [ -n "''${TMUX:-}" ]; then
-        tmux display-message "$1"
-      elif command -v herdr > /dev/null 2>&1 \
+      if command -v herdr > /dev/null 2>&1 \
         && herdr notification show "notify-pick" --body "$1" --sound none \
              > /dev/null 2>&1; then
         :
@@ -33,9 +30,9 @@ pkgs.writeShellApplication {
     }
 
     # Gera o TSV: <id>\t<linha formatada>
-    # Agrupa entries por destino — tmux: (session, window_idx, pane);
-    # herdr: terminal_id — e mostra a mais recente como representante;
-    # status do grupo é o "pior" (unread > read > dead).
+    # Agrupa entries por terminal_id do herdr e mostra a mais recente como
+    # representante; status do grupo é o "pior" (unread > read > dead).
+    # Entries antigas (sem mux "herdr") ficam de fora da lista.
     gen_list() {
       if [ ! -s "$QUEUE_FILE" ]; then
         return 0
@@ -44,13 +41,8 @@ pkgs.writeShellApplication {
       host="$(hostname)"
 
       jq -s -r --arg h "$host" '
-        [.[] | select(.host == $h)]
-        | group_by(
-            if (.mux // "tmux") == "herdr"
-            then ["h", .terminal_id]
-            else ["t", .session, .window_idx, .pane]
-            end
-          )
+        [.[] | select(.host == $h and .mux == "herdr")]
+        | group_by(.terminal_id)
         | map(
             . as $group
             | (sort_by(.ts) | reverse | .[0]) as $latest
@@ -82,16 +74,9 @@ pkgs.writeShellApplication {
             end
           ) as $icon
         | (if ._count > 1 then "(\(._count)) " else "    " end) as $count_str
-        | (
-            if (.mux // "tmux") == "herdr"
-            then (
-              (if (.workspace_label // "") == "" then .workspace_id else .workspace_label end) as $ws
-              | (if (.tab_label // "") == "" then "?" else .tab_label end) as $tab
-              | "\($ws):\($tab)"
-            )
-            else "\(.session):\(.window_idx).\(.pane)"
-            end
-          ) as $loc
+        | (if (.workspace_label // "") == "" then .workspace_id else .workspace_label end) as $ws
+        | (if (.tab_label // "") == "" then "?" else .tab_label end) as $tab
+        | "\($ws):\($tab)" as $loc
         | "\(.id)\t\($icon) \($rel_pad)  \($loc)  \($count_str)\(.title) — \(.message)"
       ' "$QUEUE_FILE"
     }

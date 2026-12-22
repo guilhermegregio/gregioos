@@ -40,10 +40,10 @@ flags (todas combináveis):
   --no-beep    desabilita o som local
   --no-ntfy    desabilita o push pro ntfy.sh
   --queue      enfileira o alerta em ~/.local/state/notify-beep/queue.jsonl
-               para uso com notify-jump (prefix+Space no tmux/herdr)
+               para uso com notify-jump (prefix+Space no herdr)
   -h, --help   mostra esta ajuda
 
-o contexto (tmux/zellij/herdr/cmux) e o hostname são anexados no body da
+o contexto do herdr e o hostname são anexados no body da
 notificação, não no título.
 
 exemplo:
@@ -74,13 +74,8 @@ EOF
 
     PLATFORM="$(uname -s)"
 
-    # --- Contexto do multiplexador de terminal ---
+    # --- Contexto do herdr ---
     CONTEXT=""
-
-    TMUX_SESSION=""
-    TMUX_WINDOW=""
-    TMUX_WINDOW_IDX=""
-    TMUX_PANE_IDX=""
 
     HERDR_TERMINAL_ID=""
     HERDR_WORKSPACE_ID=""
@@ -89,20 +84,7 @@ EOF
     HERDR_WS_LABEL=""
     HERDR_TAB_LABEL=""
 
-    if [ -n "''${TMUX:-}" ] && command -v tmux > /dev/null 2>&1; then
-      TMUX_SESSION="$(tmux display-message -p '#S')"
-      TMUX_WINDOW="$(tmux display-message -p '#W')"
-      TMUX_WINDOW_IDX="$(tmux display-message -p '#I')"
-      TMUX_PANE_IDX="$(tmux display-message -p '#P')"
-      CONTEXT="tmux · sessão: $TMUX_SESSION · janela: $TMUX_WINDOW · painel: $TMUX_PANE_IDX"
-    elif [ -n "''${ZELLIJ:-}" ]; then
-      ZELLIJ_TAB=""
-      if command -v zellij > /dev/null 2>&1; then
-        ZELLIJ_TAB="$(zellij action current-tab-info 2>/dev/null \
-          | sed 's/.*name: "\([^"]*\)".*/\1/')"
-      fi
-      CONTEXT="zellij · sessão: ''${ZELLIJ_SESSION_NAME:-} · aba: $ZELLIJ_TAB · painel: ''${ZELLIJ_PANE_ID:-}"
-    elif [ "''${HERDR_ENV:-}" = "1" ] && command -v herdr > /dev/null 2>&1; then
+    if [ "''${HERDR_ENV:-}" = "1" ] && command -v herdr > /dev/null 2>&1; then
       HERDR_PANE_JSON="$(herdr pane get "''${HERDR_PANE_ID:-}" 2>/dev/null \
         | jq -c '.result.pane // empty' || true)"
       if [ -n "$HERDR_PANE_JSON" ]; then
@@ -118,8 +100,6 @@ EOF
               '.result.tabs[] | select(.tab_id == $t) | .label // ""' || true)"
         CONTEXT="herdr · workspace: ''${HERDR_WS_LABEL:-?} · tab: ''${HERDR_TAB_LABEL:-?}"
       fi
-    elif [ -n "''${CMUX_WORKSPACE_ID:-}" ]; then
-      CONTEXT="cmux · workspace: $CMUX_WORKSPACE_ID · surface: ''${CMUX_SURFACE_ID:-?}"
     fi
 
     TITLE="''${custom_title:-Claude Code}"
@@ -177,7 +157,7 @@ EOF
     fi
 
     # --- Fila persistente (opt-in via --queue) ---
-    if $do_queue && { [ -n "''${TMUX:-}" ] || [ -n "$HERDR_TERMINAL_ID" ]; }; then
+    if $do_queue && [ -n "$HERDR_TERMINAL_ID" ]; then
       QUEUE_DIR="''${XDG_STATE_HOME:-$HOME/.local/state}/notify-beep"
       mkdir -p "$QUEUE_DIR"
       QUEUE_FILE="$QUEUE_DIR/queue.jsonl"
@@ -186,61 +166,35 @@ EOF
       ENTRY_HOST="$(hostname)"
       ENTRY_ID="$(date +%s%N)-$$"
 
-      if [ -n "''${TMUX:-}" ]; then
-        jq -c -n \
-          --arg id          "$ENTRY_ID" \
-          --arg ts          "$ENTRY_TS" \
-          --arg host        "$ENTRY_HOST" \
-          --arg session     "$TMUX_SESSION" \
-          --arg window      "$TMUX_WINDOW" \
-          --arg window_idx  "$TMUX_WINDOW_IDX" \
-          --arg pane        "$TMUX_PANE_IDX" \
-          --arg title       "$TITLE" \
-          --arg message     "$MESSAGE" \
-          '{
-            id: $id,
-            ts: $ts,
-            host: $host,
-            mux: "tmux",
-            session: $session,
-            window: $window,
-            window_idx: ($window_idx | tonumber),
-            pane: ($pane | tonumber),
-            title: $title,
-            message: $message,
-            status: "unread"
-          }' >> "$QUEUE_FILE"
-      else
-        # herdr: terminal_id é o handle durável; pane_id compacto é só hint
-        # (ids compactos mudam quando panes fecham — notify-jump re-resolve).
-        jq -c -n \
-          --arg id              "$ENTRY_ID" \
-          --arg ts              "$ENTRY_TS" \
-          --arg host            "$ENTRY_HOST" \
-          --arg terminal_id     "$HERDR_TERMINAL_ID" \
-          --arg workspace_id    "$HERDR_WORKSPACE_ID" \
-          --arg tab_id          "$HERDR_TAB_ID" \
-          --arg pane_id         "$HERDR_COMPACT_PANE_ID" \
-          --arg workspace_label "$HERDR_WS_LABEL" \
-          --arg tab_label       "$HERDR_TAB_LABEL" \
-          --arg title           "$TITLE" \
-          --arg message         "$MESSAGE" \
-          '{
-            id: $id,
-            ts: $ts,
-            host: $host,
-            mux: "herdr",
-            terminal_id: $terminal_id,
-            workspace_id: $workspace_id,
-            tab_id: $tab_id,
-            pane_id: $pane_id,
-            workspace_label: $workspace_label,
-            tab_label: $tab_label,
-            title: $title,
-            message: $message,
-            status: "unread"
-          }' >> "$QUEUE_FILE"
-      fi
+      # herdr: terminal_id é o handle durável; pane_id compacto é só hint
+      # (ids compactos mudam quando panes fecham — notify-jump re-resolve).
+      jq -c -n \
+        --arg id              "$ENTRY_ID" \
+        --arg ts              "$ENTRY_TS" \
+        --arg host            "$ENTRY_HOST" \
+        --arg terminal_id     "$HERDR_TERMINAL_ID" \
+        --arg workspace_id    "$HERDR_WORKSPACE_ID" \
+        --arg tab_id          "$HERDR_TAB_ID" \
+        --arg pane_id         "$HERDR_COMPACT_PANE_ID" \
+        --arg workspace_label "$HERDR_WS_LABEL" \
+        --arg tab_label       "$HERDR_TAB_LABEL" \
+        --arg title           "$TITLE" \
+        --arg message         "$MESSAGE" \
+        '{
+          id: $id,
+          ts: $ts,
+          host: $host,
+          mux: "herdr",
+          terminal_id: $terminal_id,
+          workspace_id: $workspace_id,
+          tab_id: $tab_id,
+          pane_id: $pane_id,
+          workspace_label: $workspace_label,
+          tab_label: $tab_label,
+          title: $title,
+          message: $message,
+          status: "unread"
+        }' >> "$QUEUE_FILE"
     fi
 
     if $do_echo; then

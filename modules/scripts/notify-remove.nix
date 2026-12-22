@@ -26,8 +26,8 @@ uso: notify-remove [flags]
 flags:
   --id ID    remove a entry com esse id
   --group    (junto com --id) remove TODAS as entries do mesmo destino
-             que essa entry — tmux: (session, window_idx, pane, host);
-             herdr: (terminal_id, host)
+             que essa entry: (terminal_id, host). Numa entry antiga
+             (sem mux "herdr") remove só ela.
   --all      limpa a fila inteira (truncate)
   -h, --help mostra esta ajuda
 EOF
@@ -70,8 +70,8 @@ EOF
       tmp="$(mktemp "$QUEUE_FILE.tmp.XXXXXX")"
 
       if $do_group; then
-        # Encontra a entry-alvo, extrai a chave do grupo (por mux),
-        # filtra fora todas as entries com esses mesmos campos.
+        # Encontra a entry-alvo, extrai a chave do grupo (terminal_id, host)
+        # e filtra fora todas as entries do herdr com esses mesmos campos.
         ENTRY="$(jq -c -s --arg id "$target_id" \
           '[.[] | select(.id == $id)] | last // null' \
           "$QUEUE_FILE")"
@@ -81,7 +81,7 @@ EOF
           exit 0
         fi
 
-        MUX="$(echo  "$ENTRY" | jq -r '.mux // "tmux"')"
+        MUX="$(echo  "$ENTRY" | jq -r '.mux // ""')"
         HOST="$(echo "$ENTRY" | jq -r .host)"
 
         if [ "$MUX" = "herdr" ]; then
@@ -91,25 +91,14 @@ EOF
             --arg t "$TID" \
             --arg h "$HOST" \
             'select(
-               ((.mux // "tmux") != "herdr")
+               (.mux != "herdr")
                or ((.terminal_id // "") != $t) or (.host != $h)
              )' \
             "$QUEUE_FILE" > "$tmp"
         else
-          SESSION="$(echo "$ENTRY" | jq -r .session)"
-          WIN="$(echo    "$ENTRY" | jq -r .window_idx)"
-          PANE="$(echo   "$ENTRY" | jq -r .pane)"
-
-          jq -c \
-            --arg s "$SESSION" \
-            --argjson w "$WIN" \
-            --argjson p "$PANE" \
-            --arg h "$HOST" \
-            'select(
-               ((.mux // "tmux") != "tmux")
-               or (.session != $s) or (.window_idx != $w)
-               or (.pane != $p) or (.host != $h)
-             )' \
+          # entry antiga, de antes do herdr: sem grupo, remove só ela
+          jq -c --arg id "$target_id" \
+            'select(.id != $id)' \
             "$QUEUE_FILE" > "$tmp"
         fi
       else
