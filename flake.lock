@@ -307,11 +307,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797961519,
-        "narHash": "sha256-4BIMV9DYyRy3LK8JYrFI+k8OH3ezbjxgUWOpS3WP2wE=",
+        "lastModified": 1797963733,
+        "narHash": "sha256-wTihO7w8nqfVhS4oJkgjobIob7GkpukPjpps3BWndxE=",
         "owner": "guilhermegregio",
         "repo": "gregio-marketplace",
-        "rev": "c477eab906a1fc8f588e80777ba4bbca4786ce1b",
+        "rev": "37a24053e83deb1c55a4f2c5028985678c255ee1",
         "type": "github"
       },
       "original": {
