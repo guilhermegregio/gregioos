@@ -58,4 +58,9 @@
   # Keychron K2: o kernel o trata como teclado Apple genérico e deixa F1-F12 na
   # frente. Com 1, a fileira de cima volta a ser volume, brilho e mídia.
   boot.extraModprobeConfig = "options hid_apple fnmode=1";
+
+  # O K2 usa Bluetooth clássico: ao acordar ou voltar de outro aparelho, é ele que
+  # chama, e o notebook só escutava a cada ~1,3 s. Com isto, a cada ~0,16 s; a
+  # reconexão ficou bem mais rápida (testado em 22/12/2026). O mouse (LE) não precisa.
+  hardware.bluetooth.settings.General.FastConnectable = true;
 }
