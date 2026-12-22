@@ -82,7 +82,7 @@ Prefixos: `feat:`, `fix:`, `chore:`
 
 ## Referências
 
-- **Multiplexer**: só o `herdr`. tmux e zellij foram removidos em 2026-08-29 — não eram usados. Os scripts em `modules/scripts/` ainda têm auto-detect para eles; é código morto tolerado, não suporte ativo.
+- **Multiplexer**: só o `herdr`. tmux e zellij foram removidos em 2026-08-29 — não eram usados. `notify-beep`, `notify-jump`, `notify-pick`, `notify-remove` e `cc-review` só conhecem o herdr (sem tmux, zellij nem cmux); entradas antigas na fila `~/.local/state/notify-beep/queue.jsonl` sem `mux: "herdr"` são ignoradas pelo picker e pelo jump, e o `notify-remove --all` as limpa. O `wtree` é tratado no plano `wtree-fork`.
 
 > **Nota para quem clonou este repo:** o `CLAUDE.md` descreve *estas* máquinas.
 > A tabela de hosts, os caminhos e as armadilhas valem para esta config — o que
